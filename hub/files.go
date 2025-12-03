@@ -238,6 +238,9 @@ func (r *Repo) DownloadFiles(repoFiles ...string) (downloadedPaths []string, err
 					if r.Verbosity > 0 && time.Since(lastPrintTime) > time.Second {
 						ratePrintFn()
 					}
+					for _, cb := range r.customProgressCallbacks {
+						cb(downloadedBytes, totalBytes)
+					}
 				})
 				if err != nil {
 					reportErrorFn(err)

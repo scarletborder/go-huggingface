@@ -51,6 +51,8 @@ type Repo struct {
 	downloadManager *downloader.Manager
 
 	useProgressBar bool
+
+	customProgressCallbacks []downloader.ProgressCallback
 }
 
 // New creates a reference to a HuggingFace model given its id.
@@ -134,6 +136,11 @@ func (r *Repo) WithDownloadManager(manager *downloader.Manager) *Repo {
 // WithProgressBar configures the usage of progress bar during download. Defaults to true.
 func (r *Repo) WithProgressBar(useProgressBar bool) *Repo {
 	r.useProgressBar = useProgressBar
+	return r
+}
+
+func (r *Repo) WithProgressCallback(cb downloader.ProgressCallback) *Repo {
+	r.customProgressCallbacks = append(r.customProgressCallbacks, cb)
 	return r
 }
 
