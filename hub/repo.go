@@ -99,6 +99,11 @@ func (r *Repo) WithType(repoType RepoType) *Repo {
 	return r
 }
 
+func (r *Repo) WithVerbosity(verbosity int) *Repo {
+	r.Verbosity = verbosity
+	return r
+}
+
 // WithEndpoint sets the HuggingFace endpoint to use.
 // Default is "https://huggingface.co" or, if set, the environment variable HF_ENDPOINT.
 func (r *Repo) WithEndpoint(endpoint string) *Repo {
